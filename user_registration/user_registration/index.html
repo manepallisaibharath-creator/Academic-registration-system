@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Registration Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <form action="register.php" method="POST" class="form" onsubmit="return validateForm()">
+      <h2>Register</h2>
+
+      <!-- Label and input for Full Name -->
+      <label for="full_name">Full Name</label>
+      <input type="text" id="full_name" name="full_name" placeholder="Full Name" required />
+
+      <!-- Label and input for Email -->
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Email" required />
+
+      <!-- Label and input for Username -->
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Username" required />
+
+      <!-- Label and input for Password -->
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Password" required minlength="6" />
+
+      <!-- Label and input for Confirm Password -->
+      <label for="confirm_password">Confirm Password</label>
+      <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required />
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      const pw = document.querySelector('input[name="password"]').value;
+      const cpw = document.querySelector('input[name="confirm_password"]').value;
+
+      if (pw !== cpw) {
+        alert("Passwords do not match!");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
